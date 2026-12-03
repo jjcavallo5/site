@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 
 import expressiveCode from "astro-expressive-code";
 
@@ -10,7 +11,9 @@ import netlify from "@astrojs/netlify";
 // https://astro.build/config
 export default defineConfig({
   output: "server",
+  site: "https://jeremycavallo.com",
   integrations: [
+    sitemap(),
     react(),
     expressiveCode({
       themes: ["tokyo-night"],
@@ -38,4 +41,3 @@ export default defineConfig({
 
   adapter: netlify(),
 });
-
